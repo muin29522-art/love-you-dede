@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Youuuu Skebon ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+    background:#000;
+    overflow:hidden;
+    font-family:monospace;
+}
+
+canvas{
+    position:fixed;
+    inset:0;
+}
+
+.text{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    color:#ff4d88;
+    z-index:10;
+}
+
+h1{
+    font-size:55px;
+    text-shadow:0 0 15px #ff4d88;
+    animation:pulse 1.2s infinite;
+}
+
+p{
+    color:#fff;
+    margin-top:15px;
+    font-size:22px;
+}
+
+@keyframes pulse{
+    50%{
+        transform:scale(1.1);
+        text-shadow:0 0 35px #ff4d88;
+    }
+}
+</style>
+</head>
+<body>
+
+<canvas id="c"></canvas>
+
+<div class="text">
+    <h1>❤️ LOVE YOUUUU ❤️</h1>
+    <h1>SKEBON</h1>
+    <p>😘💗 Selalu Jadi Yang Tersayang 💗😘</p>
+</div>
+
+<script>
+const canvas=document.getElementById("c");
+const ctx=canvas.getContext("2d");
+
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+const chars="LOVEYOUSKEBON❤0123456789";
+const size=18;
+const columns=Math.floor(canvas.width/size);
+const drops=[];
+
+for(let i=0;i<columns;i++) drops[i]=1;
+
+function draw(){
+    ctx.fillStyle="rgba(0,0,0,.08)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle="#ff4d88";
+    ctx.font=size+"px monospace";
+
+    for(let i=0;i<drops.length;i++){
+        const text=chars[Math.floor(Math.random()*chars.length)];
+        ctx.fillText(text,i*size,drops[i]*size);
+
+        if(drops[i]*size>canvas.height && Math.random()>0.98){
+            drops[i]=0;
+        }
+        drops[i]++;
+    }
+}
+
+setInterval(draw,35);
+
+onresize=()=>{
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+};
+</script>
+
+</body>
+</html>
